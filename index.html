@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国 Mod 助手 · 发布文件校验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a3d;background:#f5f6f2;font:15px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(110deg,#103636,#175450);color:white;border-bottom:2px solid #d5ac63}
+.wrap{max-width:770px;padding:0 22px;margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:86px}strong{font-size:21px;color:#ffda95;flex:1}header span{font-size:13px;color:#d7e9e3}
+main.wrap{padding-top:clamp(20px,5vh,55px);padding-bottom:25px}
+section{background:white;border:1px solid #dce6e1;border-radius:18px;padding:clamp(18px,4vw,34px);box-shadow:0 8px 25px #123f3808}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:20px;margin-top:8px}p,summary,footer{color:#576e70}small{color:#12655c;background:#e4f4ee;padding:3px 11px;border-radius:20px;font-size:14px;font-weight:bold}
+#zone{margin:24px 0 20px;background:#f2f9f6;border:1.5px dashed #84b6aa;border-radius:14px;text-align:center;padding:27px 16px;color:#0b695f;overflow-wrap:anywhere}
+#zone.over{background:#d6f3e9;border-color:#0f7067}
+#zone[data-state=bad]{background:#fff4ed;color:#a6341f;border-color:#dc997e}
+#zone[data-state=ok]{background:#e7f8ed;border-color:#57a880;color:#08603e}
+#zone p{max-width:480px;margin:6px auto 0;font-size:14px}
+svg{vertical-align:middle}button{font:inherit;cursor:pointer;background:#0c6a60;border:0;color:white;padding:10px 30px;border-radius:8px;margin-top:20px;font-weight:600}
+button:hover{background:#09534b}button:disabled{opacity:.6}summary{cursor:pointer;font-size:14px}
+code{display:block;word-break:break-all;background:#f4f6f6;padding:9px;margin:8px 0;color:#234c4f}
+footer{font-size:13px;padding:20px 5px}b{color:#254c4d}
+@media(max-width:520px){header span{display:none}.wrap{padding:0 12px}h1{font-size:20px}h2{font-size:17px}header .wrap{height:68px}}
+</style></head>
+<body><header><div class="wrap"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#f7cc7e" stroke-width="1.5"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="16" stroke-dasharray="2 4.28"/><path d="M24 1v7m0 32v7M1 24h7m32 0h7M11 42l7-22L37 6l-7 22Z" fill="#f7cc7e"/><path d="M11 42l7-22 12 8Z" fill="white"/><circle cx="24" cy="24" r="3" fill="#103636"/></svg>
+<strong>三国 Mod 助手</strong><span>本地校验　·　文件不上传</span></div></header>
+<main class="wrap"><section>
+<div class="row"><h1>核对发布文件</h1><small>v1.9.66</small></div>
+<p>运行助手前，检查文件是否与作者发布的这个版本一致。</p>
+<div id="zone">
+<svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><path d="M24 4 7 11v12q0 13 17 21 17-8 17-21V11Z"/><path id="symbol" d="M24 32V16m-7 7 7-7 7 7"/></svg>
+<div aria-live="polite"><h2 id="title">将 三国Mod助手.exe 拖到这里</h2>
+<p id="message">也可以选择文件。校验过程不会运行程序。</p></div>
+<input hidden type="file" id="pick" accept=".exe"><button id="choose" type="button">选择 EXE 文件</button>
+</div>
+<details><summary>查看校验依据和 SHA-256</summary>
+<p>同时核对文件的 SHA-256 和作者的 RSA 数字签名。本页只收录 v1.9.66，其他版本请使用对应的校验页。</p><code>F98B76D447ED369A9BE7D3037C53CDBD42BBADE8FD94944933BB9A7B8BC664F5</code>
+<p>通过仅表示与该版本原件一致，无法代替安全扫描或确认收款人身份。</p></details>
+<noscript>请在浏览器中启用 JavaScript，或手动核对上方 SHA-256。</noscript>
+</section>
+<footer><b>请先确认校验页来源。</b> 从作者的 QQ 群公告（1139418030）获取本页，避免使用陌生人随程序附带的校验页。赞赏前请核对群公告中的收款人。</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), zone=el('zone'), pick=el('pick'), button=el('choose');
+const decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+const expected='F98B76D447ED369A9BE7D3037C53CDBD42BBADE8FD94944933BB9A7B8BC664F5', key='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAz08fpgvlCRV+Mjfc76gASI+4RaMyJpUW7yLfNgZtLC+S7mIA/jx2LcHYvl8FWytwbWFj9NJ6AZwLGgxia5DzlU2Ot5MRp9g+gwPWp77G9q0zUBYbYbzHcMLyG624WcN1Kwyc7yuOFB1s/ublR146g/mylJqNMMmUVZX8066fSXN6fe0WuXpFWDD7NkeGpfvNpSr99O3yi969VxIuB+ozruY/hSenb76+HgSlOzPKc8JOpAAPaB40W7nUy7yCSM6/cQb3w/Han1KeEqdy/n9dTNS3al/4Ag5v3/hxg8/iPdZZ5UedkjF4TRFtrB3wF//RBgdlD6ooFPl9F2vlWV4tN9QG/XjtKudmA/IPGOV0EjCh1xhhSUpLGYPaxz3QVV/JVktD9+u3Y+JJITXGX8lu1y6QdPeOUNIv9I7DMH6qD9G7igJ5U77IvCOqBVikRbDb6XOl9tR5RePD/zJYCfrPTQjvJfxxPqykaCpP1aypze3hLHQW1N8/XURuTL/vupYVAgMBAAE=', signature='i/+Nqgy00H425WwNb+kjbMiP9b02F4fX6l9lKzjJnnq0DhCsQCJm9XGYZM/eWi5wp8xrp6jTlEyYmP6WKUJiVZ6NNWnK+QfN6G0CALxN50Emv3UclrLQ8cYK9wTl7Pj2mrNjvGDqjkj4E8IY4dKLpxqkmf07OSSor7QKM3JYrU4zmrrAwedqqEyc19f0dTu+yTwCnXk9mLjUdDaAk/gp5QSw6sGPWKZG1xa1GpBOoqgJ2RXOmKUo3PQEztnIS+mzljQ79MVxvKjIHIvyftW4eoOxKQL3sXe/3M14Dex0K58Wzvs8/Q1DGQ3FBusIttlrAulXM847VyXHqTgaxuLnJzeMjJvGzsGwg8vE3bA1cmhx80MCnOoGbJubgNa7+xUYZOahWfBJzSNpAcjzgghr5Isuz8/rcFpKm2Fx5teMOWgB0qBH3HZ9Fb/quKO/ytLA73mD5PIECCUsdfNBsjmJEcbrIyY4cKLNYcprDDMNom3Or6t6BqQ0Nb+7+8pHHA4j';
+let sequence=0;
+function show(state,heading,text){
+ zone.dataset.state=state;el('title').textContent=heading;el('message').textContent=text;
+ el('symbol').setAttribute('d',state==='ok'?'M16 24l6 6 11-12':state==='bad'?'M24 15v11m0 6v.2':'M24 32V16m-7 7 7-7 7 7');
+ button.disabled=state==='busy';button.textContent=button.disabled?'正在校验…':'重新选择文件';
+}
+async function check(list){
+ const n=++sequence,file=list[0];
+ if(list.length!==1)return show('bad','请一次选择一个文件','请选择要核对的助手 EXE。');
+ const mismatch=()=>show('bad','与 v1.9.66 发布文件不一致',file.name+' 可能是其他版本、下载不完整或已被修改。请先不要运行或扫码，从群公告核对版本和来源。');
+ if(file.size!==1170200)return mismatch();
+ show('busy','正在校验',file.name);
+ try{
+  const content=await file.arrayBuffer();
+  const digest=await crypto.subtle.digest('SHA-256',content);
+  const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const pub=await crypto.subtle.importKey('spki',decode(key),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  const valid=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',pub,decode(signature),content);
+  if(n!==sequence)return;
+  if(!valid||hex!==expected)return mismatch();
+  show('ok','校验通过 · 与 v1.9.66 原件一致',file.name+' 的 SHA-256 和作者签名均匹配。');
+ }catch(e){if(n===sequence)show('bad','暂时无法校验','请用新版 Edge 或 Chrome 打开本地页面或 HTTPS 页面，再选择可读取的文件。');}
+}
+button.onclick=()=>{pick.value='';pick.click()};
+pick.onchange=()=>check(pick.files);
+window.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over')});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)zone.classList.remove('over')});
+window.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');check(e.dataTransfer.files)});
+</script></body></html>
